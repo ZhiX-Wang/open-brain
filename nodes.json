@@ -6,13 +6,39 @@
     "subtitle": "清华计算法学 · 发起节点",
     "bio": "用四类纯文本搭建并开源个人 AI 操作系统，探索低摩擦、高密度的人机协作。",
     "links": [
-      { "label": "GitHub", "url": "https://github.com/ZhiX-Wang/open-brain" },
-      { "label": "飞书", "url": "https://wcnpdpmv56yv.feishu.cn/wiki/ArtswK97Bi5WWKksPNbcNQtInqf" },
-      { "label": "主页", "url": "https://unicornthu.com" }
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ZhiX-Wang/open-brain"
+      },
+      {
+        "label": "飞书",
+        "url": "https://wcnpdpmv56yv.feishu.cn/wiki/ArtswK97Bi5WWKksPNbcNQtInqf"
+      },
+      {
+        "label": "主页",
+        "url": "https://unicornthu.com"
+      }
     ],
     "github_user": "ZhiX-Wang",
     "primary_url": "https://github.com/ZhiX-Wang/open-brain",
     "joined_at": "2026-12-08",
     "comment_id": 0
+  },
+  {
+    "id": 1,
+    "code": "Node #001",
+    "name": "oldjack233",
+    "subtitle": "@oldjack233",
+    "bio": "交易员转法律人，开源与AI协作的工作原则、踩坑录与在研方向。",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/oldjack233/open-brain"
+      }
+    ],
+    "github_user": "oldjack233",
+    "primary_url": "https://github.com/oldjack233/open-brain",
+    "joined_at": "2026-12-10",
+    "comment_id": 7579993861
   }
 ]
