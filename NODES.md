@@ -53,10 +53,10 @@
         <sub><code>VERIFIED</code></sub>
       </td>
       <td>
-        <strong>oldjack233</strong><br />
+        <strong>伊文思（老唐）</strong><br />
         <sub>@oldjack233</sub>
       </td>
-      <td>交易员转法律人，开源与AI协作的工作原则、踩坑录与在研方向。</td>
+      <td>人类文明，多么伟大的序章！</td>
       <td align="center"><a href="https://github.com/oldjack233/open-brain">GitHub</a></td>
       <td align="center"><code>2026-12-10</code></td>
     </tr>
