@@ -1,0 +1,18 @@
+[
+  {
+    "id": 0,
+    "code": "Node #000",
+    "name": "独角兽（王志旭）",
+    "subtitle": "清华计算法学 · 发起节点",
+    "bio": "用四类纯文本搭建并开源个人 AI 操作系统，探索低摩擦、高密度的人机协作。",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/ZhiX-Wang/open-brain" },
+      { "label": "飞书", "url": "https://wcnpdpmv56yv.feishu.cn/wiki/ArtswK97Bi5WWKksPNbcNQtInqf" },
+      { "label": "主页", "url": "https://unicornthu.com" }
+    ],
+    "github_user": "ZhiX-Wang",
+    "primary_url": "https://github.com/ZhiX-Wang/open-brain",
+    "joined_at": "2026-12-08",
+    "comment_id": 0
+  }
+]

@@ -1,0 +1,52 @@
+name: Open Brain Node Auto-Verifier
+
+on:
+  issue_comment:
+    types: [created]
+
+# 严格串行队列：即使多人同时评论，也按时间戳逐一发号，杜绝并发撞号
+concurrency:
+  group: open-brain-node-registry
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  verify-and-assign:
+    if: github.event.issue.number == 1 && github.event.comment.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run AI Node Verifier
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          TARGET_ISSUE_NUMBER: "1"
+        run: python3 .github/scripts/verify_node.py
+
+      - name: Commit updated NODES.md & nodes.json
+        run: |
+          if [ -n "$(git status --porcelain nodes.json NODES.md)" ]; then
+            git config user.name "Unicorn Node Bot"
+            git config user.email "ZhiX-Wang@users.noreply.github.com"
+            git add nodes.json NODES.md
+            git commit -m "chore(nodes): auto-verify and register new open-brain node"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No node registry changes to commit."
+          fi
