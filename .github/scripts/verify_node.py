@@ -74,8 +74,8 @@ def parse_submission(comment_body: str, gh_user: str):
     if not primary_url and clean_urls:
         primary_url = clean_urls[0]
 
-    name_m = re.search(r"(?:代号|昵称|名字|称呼)\s*[：:]\s*([^\n\r]{1,30})", comment_body)
-    bio_m = re.search(r"(?:一句话介绍|简介|介绍|宣言)\s*[：:]\s*([^\n\r]{2,120})", comment_body)
+    name_m = re.search(r"(?:代号|昵称|名字|称呼)[^：:\n]{0,16}[：:]\s*([^\n\r]{1,40})", comment_body)
+    bio_m = re.search(r"(?:一句话介绍|简介|介绍|宣言)[^：:\n]{0,16}[：:]\s*([^\n\r]{2,140})", comment_body)
 
     name = name_m.group(1).strip().strip("*` ") if name_m else gh_user
     bio = bio_m.group(1).strip().strip("*` ") if bio_m else ""
@@ -368,14 +368,38 @@ def main():
         )
         return
 
-    # Dedupe check (allow owner ZhiX-Wang only if submitting a brand-new URL for testing)
+    # Existing user self-service update (name / bio) on Issue #1
+    existing_node = next((n for n in nodes if n.get("github_user", "").lower() == gh_user.lower()), None)
+    if existing_node and gh_user != "ZhiX-Wang":
+        if any(k in comment_body for k in ["更新", "修改", "改名", "更正"]) or (name != gh_user) or bio:
+            new_name = name if name != gh_user else existing_node["name"]
+            new_bio = bio if bio else existing_node["bio"]
+            verdict = call_llm_verify(
+                new_name,
+                new_bio,
+                existing_node["primary_url"],
+                f"已认证节点 {existing_node['code']} 申请更新个人展示信息。\n旧代号：{existing_node['name']} -> 新代号：{new_name}\n旧简介：{existing_node['bio']} -> 新简介：{new_bio}",
+            )
+            if verdict.get("pass"):
+                existing_node["name"] = new_name
+                existing_node["bio"] = new_bio
+                existing_node["comment_id"] = comment_id
+                NODES_JSON.write_text(json.dumps(nodes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                NODES_MD.write_text(render_nodes_md(nodes), encoding="utf-8")
+                post_issue_comment(
+                    issue_num,
+                    f"✅ **信息已更新！** @{gh_user} 的 **`{existing_node['code']}`** 已自动同步至 `NODES.md`：\n- **代号**：{new_name}\n- **简介**：{new_bio}",
+                )
+            else:
+                post_issue_comment(issue_num, f"@{gh_user} 本次信息更新未通过语义审核：{verdict.get('reason') or '内容不合规'}")
+            return
+        post_issue_comment(issue_num, f"@{gh_user} 你已经持有 **`{existing_node['code']}`**。如需修改代号或简介，直接在本帖回复「更新 代号：xxx 一句话介绍：xxx」即可自动生效。")
+        return
+
+    # Dedupe check by URL
     norm_url = primary_url.rstrip("/").lower()
     if any(n.get("primary_url", "").rstrip("/").lower() == norm_url for n in nodes):
         post_issue_comment(issue_num, f"@{gh_user} 该链接已经登记过节点编号啦，无需重复提交。")
-        return
-    if gh_user != "ZhiX-Wang" and any(n.get("github_user", "").lower() == gh_user.lower() for n in nodes):
-        existing = next(n for n in nodes if n.get("github_user", "").lower() == gh_user.lower())
-        post_issue_comment(issue_num, f"@{gh_user} 你已经持有 **`{existing['code']}`**，每个账号限领 1 个创世编号。")
         return
 
     # Layer 1: Fetch & Hard Filter
