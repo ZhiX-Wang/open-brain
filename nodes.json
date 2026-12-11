@@ -57,5 +57,22 @@
     "primary_url": "https://github.com/homola10037-max/open-brain",
     "joined_at": "2026-12-11",
     "comment_id": 7609560037
+  },
+  {
+    "id": 3,
+    "code": "Node #003",
+    "name": "大雁",
+    "subtitle": "@wangkaisen",
+    "bio": "大雁，AI应用者，数字化与数智化推动者。半年死磕AI一线落地与FDE证书，用纯文本开源个人上下文，已脱敏。",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/wangkaisen/open-brain"
+      }
+    ],
+    "github_user": "wangkaisen",
+    "primary_url": "https://github.com/wangkaisen/open-brain",
+    "joined_at": "2026-12-11",
+    "comment_id": 7611850026
   }
 ]
