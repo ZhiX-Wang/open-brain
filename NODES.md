@@ -7,9 +7,9 @@
 **全网活人开源网络（Open Brain Network）**
 
 <p>
-  <img src="https://img.shields.io/badge/ACTIVE_NODES-2_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
+  <img src="https://img.shields.io/badge/ACTIVE_NODES-3_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
   <img src="https://img.shields.io/badge/PROTOCOL-OPEN_%26_TOOL--AGNOSTIC-222222?style=flat-square" alt="Protocol" />
-  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23002-D94826?style=flat-square" alt="Next Slot" />
+  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23003-D94826?style=flat-square" alt="Next Slot" />
 </p>
 
 > 不限工具（GitHub / 飞书知识库 / Notion / Obsidian / 个人主页），不限文档结构。<br />
@@ -62,7 +62,20 @@
     </tr>
     <tr>
       <td align="center">
-        <img src="https://img.shields.io/badge/NODE-%23002-333333?style=for-the-badge" alt="Node #002" /><br />
+        <img src="https://img.shields.io/badge/NODE-%23002-111111?style=for-the-badge" alt="Node #002" /><br />
+        <sub><code>VERIFIED</code></sub>
+      </td>
+      <td>
+        <strong>艾斯卡诺（艾斯）</strong><br />
+        <sub>@homola10037-max</sub>
+      </td>
+      <td>在校学生，备考教资与教师编，做高二数学家教。用四份纯文本把目标、执行、思考和素材外置，换任何 AI 都能直接接手。</td>
+      <td align="center"><a href="https://github.com/homola10037-max/open-brain">GitHub</a></td>
+      <td align="center"><code>2026-12-11</code></td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://img.shields.io/badge/NODE-%23003-333333?style=for-the-badge" alt="Node #003" /><br />
         <sub><code>OPEN SLOT</code></sub>
       </td>
       <td>
