@@ -69,7 +69,7 @@
         <strong>艾斯卡诺（艾斯）</strong><br />
         <sub>@homola10037-max</sub>
       </td>
-      <td>在校学生，备考教资与教师编，做高二数学家教。用四份纯文本把目标、执行、思考和素材外置，换任何 AI 都能直接接手。</td>
+      <td>用四份纯文本管理目标、执行与思考，任何 AI 读了都能接手。在校学生，长期做数学教学。</td>
       <td align="center"><a href="https://github.com/homola10037-max/open-brain">GitHub</a></td>
       <td align="center"><code>2026-12-11</code></td>
     </tr>
