@@ -7,9 +7,9 @@
 **全网活人开源网络（Open Brain Network）**
 
 <p>
-  <img src="https://img.shields.io/badge/ACTIVE_NODES-7_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
+  <img src="https://img.shields.io/badge/ACTIVE_NODES-8_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
   <img src="https://img.shields.io/badge/PROTOCOL-OPEN_%26_TOOL--AGNOSTIC-222222?style=flat-square" alt="Protocol" />
-  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23007-D94826?style=flat-square" alt="Next Slot" />
+  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23008-D94826?style=flat-square" alt="Next Slot" />
 </p>
 
 > 不限工具（GitHub / 飞书知识库 / Notion / Obsidian / 个人主页），不限文档结构。<br />
@@ -127,7 +127,20 @@
     </tr>
     <tr>
       <td align="center">
-        <img src="https://img.shields.io/badge/NODE-%23007-333333?style=for-the-badge" alt="Node #007" /><br />
+        <img src="https://img.shields.io/badge/NODE-%23007-111111?style=for-the-badge" alt="Node #007" /><br />
+        <sub><code>VERIFIED</code></sub>
+      </td>
+      <td>
+        <strong>cij30275-hash</strong><br />
+        <sub>@cij30275-hash</sub>
+      </td>
+      <td>医生兼写作者用轻量文本记录原则、每日节律与真实反思。</td>
+      <td align="center"><a href="https://github.com/cij30275-hash/lucy-open-brain">GitHub</a></td>
+      <td align="center"><code>2026-12-12</code></td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://img.shields.io/badge/NODE-%23008-333333?style=for-the-badge" alt="Node #008" /><br />
         <sub><code>OPEN SLOT</code></sub>
       </td>
       <td>

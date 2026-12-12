@@ -125,5 +125,22 @@
     "primary_url": "https://github.com/rufeng1299-del/open-brain",
     "joined_at": "2026-12-12",
     "comment_id": 7648039787
+  },
+  {
+    "id": 7,
+    "code": "Node #007",
+    "name": "cij30275-hash",
+    "subtitle": "@cij30275-hash",
+    "bio": "医生兼写作者用轻量文本记录原则、每日节律与真实反思。",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/cij30275-hash/lucy-open-brain"
+      }
+    ],
+    "github_user": "cij30275-hash",
+    "primary_url": "https://github.com/cij30275-hash/lucy-open-brain",
+    "joined_at": "2026-12-12",
+    "comment_id": 7651548032
   }
 ]
