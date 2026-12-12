@@ -7,9 +7,9 @@
 **全网活人开源网络（Open Brain Network）**
 
 <p>
-  <img src="https://img.shields.io/badge/ACTIVE_NODES-4_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
+  <img src="https://img.shields.io/badge/ACTIVE_NODES-5_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
   <img src="https://img.shields.io/badge/PROTOCOL-OPEN_%26_TOOL--AGNOSTIC-222222?style=flat-square" alt="Protocol" />
-  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23004-D94826?style=flat-square" alt="Next Slot" />
+  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23005-D94826?style=flat-square" alt="Next Slot" />
 </p>
 
 > 不限工具（GitHub / 飞书知识库 / Notion / Obsidian / 个人主页），不限文档结构。<br />
@@ -88,7 +88,20 @@
     </tr>
     <tr>
       <td align="center">
-        <img src="https://img.shields.io/badge/NODE-%23004-333333?style=for-the-badge" alt="Node #004" /><br />
+        <img src="https://img.shields.io/badge/NODE-%23004-111111?style=for-the-badge" alt="Node #004" /><br />
+        <sub><code>VERIFIED</code></sub>
+      </td>
+      <td>
+        <strong>安什</strong><br />
+        <sub>@anshi-app</sub>
+      </td>
+      <td>大四 AI Agent 设计师实习生。用纯文本第二大脑解决多 AI 失忆与进度错乱，探索具备自学习能力的本地个人 Agent 系统。</td>
+      <td align="center"><a href="https://github.com/anshi-app/open-brain">GitHub</a></td>
+      <td align="center"><code>2026-12-12</code></td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://img.shields.io/badge/NODE-%23005-333333?style=for-the-badge" alt="Node #005" /><br />
         <sub><code>OPEN SLOT</code></sub>
       </td>
       <td>

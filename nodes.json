@@ -74,5 +74,22 @@
     "primary_url": "https://github.com/wangkaisen/open-brain",
     "joined_at": "2026-12-11",
     "comment_id": 7611850026
+  },
+  {
+    "id": 4,
+    "code": "Node #004",
+    "name": "安什",
+    "subtitle": "@anshi-app",
+    "bio": "大四 AI Agent 设计师实习生。用纯文本第二大脑解决多 AI 失忆与进度错乱，探索具备自学习能力的本地个人 Agent 系统。",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/anshi-app/open-brain"
+      }
+    ],
+    "github_user": "anshi-app",
+    "primary_url": "https://github.com/anshi-app/open-brain",
+    "joined_at": "2026-12-12",
+    "comment_id": 7643769226
   }
 ]
