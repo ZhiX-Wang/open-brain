@@ -7,9 +7,9 @@
 **全网活人开源网络（Open Brain Network）**
 
 <p>
-  <img src="https://img.shields.io/badge/ACTIVE_NODES-5_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
+  <img src="https://img.shields.io/badge/ACTIVE_NODES-6_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
   <img src="https://img.shields.io/badge/PROTOCOL-OPEN_%26_TOOL--AGNOSTIC-222222?style=flat-square" alt="Protocol" />
-  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23005-D94826?style=flat-square" alt="Next Slot" />
+  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23006-D94826?style=flat-square" alt="Next Slot" />
 </p>
 
 > 不限工具（GitHub / 飞书知识库 / Notion / Obsidian / 个人主页），不限文档结构。<br />
@@ -101,7 +101,20 @@
     </tr>
     <tr>
       <td align="center">
-        <img src="https://img.shields.io/badge/NODE-%23005-333333?style=for-the-badge" alt="Node #005" /><br />
+        <img src="https://img.shields.io/badge/NODE-%23005-111111?style=for-the-badge" alt="Node #005" /><br />
+        <sub><code>VERIFIED</code></sub>
+      </td>
+      <td>
+        <strong>Mozart不再练琴</strong><br />
+        <sub>@Mozart20079</sub>
+      </td>
+      <td>AI 初学者。用四份纯文本管住身体和学习：体脂降到 18%，做一个生活实用小程序。</td>
+      <td align="center"><a href="https://github.com/Mozart20079/interest">GitHub</a></td>
+      <td align="center"><code>2026-12-12</code></td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://img.shields.io/badge/NODE-%23006-333333?style=for-the-badge" alt="Node #006" /><br />
         <sub><code>OPEN SLOT</code></sub>
       </td>
       <td>

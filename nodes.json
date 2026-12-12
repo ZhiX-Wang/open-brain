@@ -91,5 +91,22 @@
     "primary_url": "https://github.com/anshi-app/open-brain",
     "joined_at": "2026-12-12",
     "comment_id": 7643769226
+  },
+  {
+    "id": 5,
+    "code": "Node #005",
+    "name": "Mozart不再练琴",
+    "subtitle": "@Mozart20079",
+    "bio": "AI 初学者。用四份纯文本管住身体和学习：体脂降到 18%，做一个生活实用小程序。",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Mozart20079/interest"
+      }
+    ],
+    "github_user": "Mozart20079",
+    "primary_url": "https://github.com/Mozart20079/interest",
+    "joined_at": "2026-12-12",
+    "comment_id": 7643849137
   }
 ]
