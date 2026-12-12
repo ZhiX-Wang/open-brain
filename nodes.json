@@ -108,5 +108,22 @@
     "primary_url": "https://github.com/Mozart20079/interest",
     "joined_at": "2026-12-12",
     "comment_id": 7643849137
+  },
+  {
+    "id": 6,
+    "code": "Node #006",
+    "name": "rufeng1299-del",
+    "subtitle": "@rufeng1299-del",
+    "bio": "数仓转型AI产品/FDE的学习者，公开个人上下文系统与量化入门记录。",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/rufeng1299-del/open-brain"
+      }
+    ],
+    "github_user": "rufeng1299-del",
+    "primary_url": "https://github.com/rufeng1299-del/open-brain",
+    "joined_at": "2026-12-12",
+    "comment_id": 7648039787
   }
 ]

@@ -7,9 +7,9 @@
 **全网活人开源网络（Open Brain Network）**
 
 <p>
-  <img src="https://img.shields.io/badge/ACTIVE_NODES-6_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
+  <img src="https://img.shields.io/badge/ACTIVE_NODES-7_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
   <img src="https://img.shields.io/badge/PROTOCOL-OPEN_%26_TOOL--AGNOSTIC-222222?style=flat-square" alt="Protocol" />
-  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23006-D94826?style=flat-square" alt="Next Slot" />
+  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23007-D94826?style=flat-square" alt="Next Slot" />
 </p>
 
 > 不限工具（GitHub / 飞书知识库 / Notion / Obsidian / 个人主页），不限文档结构。<br />
@@ -114,7 +114,20 @@
     </tr>
     <tr>
       <td align="center">
-        <img src="https://img.shields.io/badge/NODE-%23006-333333?style=for-the-badge" alt="Node #006" /><br />
+        <img src="https://img.shields.io/badge/NODE-%23006-111111?style=for-the-badge" alt="Node #006" /><br />
+        <sub><code>VERIFIED</code></sub>
+      </td>
+      <td>
+        <strong>rufeng1299-del</strong><br />
+        <sub>@rufeng1299-del</sub>
+      </td>
+      <td>数仓转型AI产品/FDE的学习者，公开个人上下文系统与量化入门记录。</td>
+      <td align="center"><a href="https://github.com/rufeng1299-del/open-brain">GitHub</a></td>
+      <td align="center"><code>2026-12-12</code></td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://img.shields.io/badge/NODE-%23007-333333?style=for-the-badge" alt="Node #007" /><br />
         <sub><code>OPEN SLOT</code></sub>
       </td>
       <td>
