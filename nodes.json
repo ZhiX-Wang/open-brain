@@ -142,5 +142,22 @@
     "primary_url": "https://github.com/cij30275-hash/lucy-open-brain",
     "joined_at": "2026-12-12",
     "comment_id": 7651548032
+  },
+  {
+    "id": 8,
+    "code": "Node #008",
+    "name": "短跑节点（Sprint Node）",
+    "subtitle": "@qishenhu55-dev",
+    "bio": "用六份纯文本管理原则、主线、周报与模型交接，任何 AI 读懂即可接手。在校大四学生，研究短跑教学与运动生物力学。",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/qishenhu55-dev/open-brain"
+      }
+    ],
+    "github_user": "qishenhu55-dev",
+    "primary_url": "https://github.com/qishenhu55-dev/open-brain",
+    "joined_at": "2026-12-14",
+    "comment_id": 7695338927
   }
 ]

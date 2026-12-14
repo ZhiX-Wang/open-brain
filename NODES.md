@@ -7,9 +7,9 @@
 **全网活人开源网络（Open Brain Network）**
 
 <p>
-  <img src="https://img.shields.io/badge/ACTIVE_NODES-8_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
+  <img src="https://img.shields.io/badge/ACTIVE_NODES-9_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
   <img src="https://img.shields.io/badge/PROTOCOL-OPEN_%26_TOOL--AGNOSTIC-222222?style=flat-square" alt="Protocol" />
-  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23008-D94826?style=flat-square" alt="Next Slot" />
+  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23009-D94826?style=flat-square" alt="Next Slot" />
 </p>
 
 > 不限工具（GitHub / 飞书知识库 / Notion / Obsidian / 个人主页），不限文档结构。<br />
@@ -140,7 +140,20 @@
     </tr>
     <tr>
       <td align="center">
-        <img src="https://img.shields.io/badge/NODE-%23008-333333?style=for-the-badge" alt="Node #008" /><br />
+        <img src="https://img.shields.io/badge/NODE-%23008-111111?style=for-the-badge" alt="Node #008" /><br />
+        <sub><code>VERIFIED</code></sub>
+      </td>
+      <td>
+        <strong>短跑节点（Sprint Node）</strong><br />
+        <sub>@qishenhu55-dev</sub>
+      </td>
+      <td>用六份纯文本管理原则、主线、周报与模型交接，任何 AI 读懂即可接手。在校大四学生，研究短跑教学与运动生物力学。</td>
+      <td align="center"><a href="https://github.com/qishenhu55-dev/open-brain">GitHub</a></td>
+      <td align="center"><code>2026-12-14</code></td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://img.shields.io/badge/NODE-%23009-333333?style=for-the-badge" alt="Node #009" /><br />
         <sub><code>OPEN SLOT</code></sub>
       </td>
       <td>
