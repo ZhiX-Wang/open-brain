@@ -159,5 +159,22 @@
     "primary_url": "https://github.com/qishenhu55-dev/open-brain",
     "joined_at": "2026-12-14",
     "comment_id": 7695338927
+  },
+  {
+    "id": 9,
+    "code": "Node #009",
+    "name": "薯条大帝",
+    "subtitle": "@tangy7050-hash",
+    "bio": "我用独立首答、隔日变式和一周后的迁移测试，检验 AI 辅助下到底学会了什么。",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/tangy7050-hash/open-brain"
+      }
+    ],
+    "github_user": "tangy7050-hash",
+    "primary_url": "https://github.com/tangy7050-hash/open-brain",
+    "joined_at": "2026-12-15",
+    "comment_id": 7730441845
   }
 ]

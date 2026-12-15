@@ -7,9 +7,9 @@
 **全网活人开源网络（Open Brain Network）**
 
 <p>
-  <img src="https://img.shields.io/badge/ACTIVE_NODES-9_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
+  <img src="https://img.shields.io/badge/ACTIVE_NODES-10_%2F_%E2%88%9E-111111?style=flat-square&labelColor=D94826" alt="Active Nodes" />
   <img src="https://img.shields.io/badge/PROTOCOL-OPEN_%26_TOOL--AGNOSTIC-222222?style=flat-square" alt="Protocol" />
-  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23009-D94826?style=flat-square" alt="Next Slot" />
+  <img src="https://img.shields.io/badge/NEXT_SLOT-NODE_%23010-D94826?style=flat-square" alt="Next Slot" />
 </p>
 
 > 不限工具（GitHub / 飞书知识库 / Notion / Obsidian / 个人主页），不限文档结构。<br />
@@ -153,7 +153,20 @@
     </tr>
     <tr>
       <td align="center">
-        <img src="https://img.shields.io/badge/NODE-%23009-333333?style=for-the-badge" alt="Node #009" /><br />
+        <img src="https://img.shields.io/badge/NODE-%23009-111111?style=for-the-badge" alt="Node #009" /><br />
+        <sub><code>VERIFIED</code></sub>
+      </td>
+      <td>
+        <strong>薯条大帝</strong><br />
+        <sub>@tangy7050-hash</sub>
+      </td>
+      <td>我用独立首答、隔日变式和一周后的迁移测试，检验 AI 辅助下到底学会了什么。</td>
+      <td align="center"><a href="https://github.com/tangy7050-hash/open-brain">GitHub</a></td>
+      <td align="center"><code>2026-12-15</code></td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://img.shields.io/badge/NODE-%23010-333333?style=for-the-badge" alt="Node #010" /><br />
         <sub><code>OPEN SLOT</code></sub>
       </td>
       <td>
