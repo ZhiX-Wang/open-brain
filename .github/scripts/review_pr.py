@@ -23,10 +23,27 @@ GITHUB_REPO = os.environ.get("GITHUB_REPOSITORY", "ZhiX-Wang/open-brain").strip(
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "").strip()
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "").strip()
 LLM_MODEL = os.environ.get("LLM_MODEL", "").strip()
-PR_NUMBER = int(os.environ.get("PR_NUMBER", "0"))
+PR_NUMBER = int((os.environ.get("PR_NUMBER") or "0").strip() or "0")
 
 ALLOWED_FILES = {"nodes.json", "NODES.md"}
 ALLOWED_MUTABLE_FIELDS = {"name", "bio", "subtitle"}
+REVIEW_MARKER_PREFIX = "<!-- open-brain-pr-review:"
+
+
+def review_marker(head_sha: str) -> str:
+    return f"{REVIEW_MARKER_PREFIX}{head_sha} -->"
+
+
+def already_reviewed(pr_num: int, head_sha: str) -> bool:
+    marker = review_marker(head_sha)
+    comments = gh_api(f"/repos/{GITHUB_REPO}/issues/{pr_num}/comments?per_page=100")
+    return any(marker in (c.get("body") or "") for c in comments)
+
+
+def comment_pr(pr_num: int, body: str, head_sha: str = ""):
+    if head_sha:
+        body = f"{body}\n\n{review_marker(head_sha)}"
+    gh_api(f"/repos/{GITHUB_REPO}/issues/{pr_num}/comments", method="POST", payload={"body": body})
 
 
 def gh_api(path: str, method="GET", payload=None):
@@ -51,10 +68,6 @@ def fetch_raw(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": "open-brain-pr-reviewer"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read().decode("utf-8", errors="ignore")
-
-
-def comment_pr(pr_num: int, body: str):
-    gh_api(f"/repos/{GITHUB_REPO}/issues/{pr_num}/comments", method="POST", payload={"body": body})
 
 
 def llm_review_edit(author: str, old_node: dict, new_node: dict):
@@ -105,21 +118,15 @@ def llm_review_edit(author: str, old_node: dict, new_node: dict):
     return json.loads(raw_out)
 
 
-def main():
-    pr_num = PR_NUMBER
-    if not pr_num:
-        event_path = os.environ.get("GITHUB_EVENT_PATH")
-        if event_path and Path(event_path).exists():
-            ev = json.loads(Path(event_path).read_text(encoding="utf-8"))
-            pr_num = ev.get("pull_request", {}).get("number") or ev.get("inputs", {}).get("pr_number")
-            pr_num = int(pr_num or 0)
-    if not pr_num:
-        print("No PR number found.")
-        return
-
+def review_one_pr(pr_num: int):
     pr = gh_api(f"/repos/{GITHUB_REPO}/pulls/{pr_num}")
     if pr.get("state") != "open":
         print(f"PR #{pr_num} is not open ({pr.get('state')}).")
+        return
+
+    head_sha = (pr.get("head") or {}).get("sha", "")
+    if head_sha and already_reviewed(pr_num, head_sha):
+        print(f"PR #{pr_num} at {head_sha[:8]} already reviewed; skipping.")
         return
 
     author = pr["user"]["login"]
@@ -132,13 +139,15 @@ def main():
         comment_pr(
             pr_num,
             f"🛡️ **安全守卫拦截**：自动合并仅允许修改 `nodes.json` 与 `NODES.md`。检测到触及受保护文件 `{', '.join(sorted(forbidden))}`，已转为维护者人工审查。",
+            head_sha,
         )
         return
 
     if "nodes.json" not in changed_names:
         comment_pr(
             pr_num,
-            "🛡️ **自动审查提示**：为确保数据一致，改名/改简介 PR 需同步修改 `nodes.json`（或直接在 Issue #1 回复「更新 代号：xxx」由机器人一键同步）。",
+            "🛡️ **自动审查提示**：`NODES.md` 由 `nodes.json` 自动渲染生成，为防止后续新节点接入时覆盖你的修改，改名/改简介 PR 需修改 `nodes.json` 中你本人的 `name / bio` 字段（或更省事：直接在 Issue #1 回复「更新 代号：xxx 一句话介绍：xxx」，机器人 10 秒内自动同步两处）。",
+            head_sha,
         )
         return
 
@@ -148,11 +157,15 @@ def main():
     try:
         head_nodes = json.loads(fetch_raw(pr_file_obj["raw_url"]))
     except Exception as e:
-        comment_pr(pr_num, f"🛡️ `nodes.json` JSON 格式解析失败，请检查语法：{e}")
+        comment_pr(pr_num, f"🛡️ `nodes.json` JSON 格式解析失败，请检查语法：{e}", head_sha)
         return
 
     if not isinstance(head_nodes, list) or len(head_nodes) != len(base_nodes):
-        comment_pr(pr_num, "🛡️ **安全守卫拦截**：PR 自动合并仅支持已认证节点修改自身信息，不允许增删节点数量（新节点请走 Issue #1 自动核验）。")
+        comment_pr(
+            pr_num,
+            "🛡️ **安全守卫拦截**：PR 自动合并仅支持已认证节点修改自身信息，不允许增删节点数量（新节点请走 Issue #1 自动核验）。",
+            head_sha,
+        )
         return
 
     modified_pairs = []
@@ -160,41 +173,87 @@ def main():
         if old_n == new_n:
             continue
         if old_n.get("github_user", "").lower() != author.lower():
-            comment_pr(pr_num, f"🛡️ **安全守卫拦截**：PR 作者 `@{author}` 试图修改非本人节点 `{old_n.get('code')}`，已拒绝自动合并。")
+            comment_pr(
+                pr_num,
+                f"🛡️ **安全守卫拦截**：PR 作者 `@{author}` 试图修改非本人节点 `{old_n.get('code')}`，已拒绝自动合并。",
+                head_sha,
+            )
             return
         all_keys = set(old_n.keys()) | set(new_n.keys())
         changed_keys = {k for k in all_keys if old_n.get(k) != new_n.get(k)}
         illegal_keys = changed_keys - ALLOWED_MUTABLE_FIELDS
         if illegal_keys:
-            comment_pr(pr_num, f"🛡️ **安全守卫拦截**：仅允许自助修改 `name / bio / subtitle`，检测到修改受保护字段 `{', '.join(sorted(illegal_keys))}`。")
+            comment_pr(
+                pr_num,
+                f"🛡️ **安全守卫拦截**：仅允许自助修改 `name / bio / subtitle`，检测到修改受保护字段 `{', '.join(sorted(illegal_keys))}`。",
+                head_sha,
+            )
             return
         modified_pairs.append((old_n, new_n))
 
     if not modified_pairs:
-        comment_pr(pr_num, "ℹ️ 未检测到 `nodes.json` 的实质变更，跳过自动合并。")
+        comment_pr(pr_num, "ℹ️ 未检测到 `nodes.json` 的实质变更，跳过自动合并。", head_sha)
         return
 
     # Guard 3: LLM Semantic Review
     old_n, new_n = modified_pairs[0]
     verdict = llm_review_edit(author, old_n, new_n)
     if not verdict.get("pass"):
-        comment_pr(pr_num, f"🤖 **AI 语义审查未通过**：{verdict.get('reason') or '内容不符合开源名录规范'}。")
+        comment_pr(pr_num, f"🤖 **AI 语义审查未通过**：{verdict.get('reason') or '内容不符合开源名录规范'}。", head_sha)
         return
 
     # Merge PR via GitHub API!
-    gh_api(
-        f"/repos/{GITHUB_REPO}/pulls/{pr_num}/merge",
-        method="PUT",
-        payload={
-            "commit_title": f"chore(nodes): auto-merge {old_n['code']} profile update by @{author}",
-            "merge_method": "squash",
-        },
-    )
+    try:
+        gh_api(
+            f"/repos/{GITHUB_REPO}/pulls/{pr_num}/merge",
+            method="PUT",
+            payload={
+                "commit_title": f"chore(nodes): auto-merge {old_n['code']} profile update by @{author}",
+                "merge_method": "squash",
+            },
+        )
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="ignore")[:240]
+        comment_pr(
+            pr_num,
+            f"⚠️ **自动合并遇到冲突或合并条件未满足**（HTTP {e.code}）：请先同步最新 `main` 分支解决冲突，或直接在 Issue #1 回复「更新 一句话介绍：xxx」由机器人一键同步。\n\n`{err_body}`",
+            head_sha,
+        )
+        return
+
     comment_pr(
         pr_num,
         f"✅ **三层安全校验 + AI 语义审查全部通过，已自动合并！**\n\n- **节点**：`{old_n['code']}`（@{author}）\n- **新代号**：{new_n['name']}\n- **新简介**：{new_n['bio']}\n- **AI 审查说明**：{verdict.get('reason') or '合规通过'}",
+        head_sha,
     )
     print(f"MERGED PR #{pr_num} for {old_n['code']} (@{author})!")
+
+
+def main():
+    pr_num = PR_NUMBER
+    if not pr_num:
+        event_path = os.environ.get("GITHUB_EVENT_PATH")
+        if event_path and Path(event_path).exists():
+            ev = json.loads(Path(event_path).read_text(encoding="utf-8"))
+            pr_num = ev.get("pull_request", {}).get("number") or ev.get("inputs", {}).get("pr_number")
+            pr_num = int((str(pr_num or "0")).strip() or "0")
+
+    if pr_num:
+        review_one_pr(pr_num)
+        return
+
+    # Schedule / blank manual dispatch: scan all open PRs safely
+    open_prs = gh_api(f"/repos/{GITHUB_REPO}/pulls?state=open&per_page=30")
+    if not open_prs:
+        print("No open PRs found.")
+        return
+    for pr in open_prs:
+        num = pr["number"]
+        print(f"Scanning open PR #{num} by @{pr['user']['login']}...")
+        try:
+            review_one_pr(num)
+        except Exception as e:
+            print(f"[ERROR] Failed reviewing PR #{num}: {e}")
 
 
 if __name__ == "__main__":
